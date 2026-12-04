@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { AdventDay, KIND_LABEL } from '../../core/models/advent-day.model';
+import { Bow } from '../bow/bow';
 
 interface Burst {
   x: number;
@@ -11,6 +12,7 @@ interface Burst {
 
 @Component({
   selector: 'app-day-modal',
+  imports: [Bow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'close.emit()' },
   template: `
@@ -56,7 +58,10 @@ interface Burst {
             <span>{{ kindLabel() }}</span>
           </p>
 
-          <div class="mt-4 text-5xl" aria-hidden="true">{{ day().emoji }}</div>
+          <div class="mt-4 flex items-end gap-3">
+            <span class="text-5xl" aria-hidden="true">{{ day().emoji }}</span>
+            <app-bow class="mb-1 w-12 -rotate-12" />
+          </div>
           <h2
             [id]="'title-' + day().day"
             class="mt-3 font-display text-3xl leading-tight font-semibold text-wine-900"

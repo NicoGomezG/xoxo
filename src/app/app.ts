@@ -4,6 +4,8 @@ import { AdventDay } from './core/models/advent-day.model';
 import { Door } from './shared/door/door';
 import { DayModal } from './shared/day-modal/day-modal';
 import { Snow } from './shared/snow/snow';
+import { Bow } from './shared/bow/bow';
+import { AutoUpdateService } from './core/services/auto-update.service';
 
 const LOCKED_TEASES = [
   'Paciencia, amor 🙈 todavía no se puede abrir.',
@@ -15,7 +17,7 @@ const LOCKED_TEASES = [
 
 @Component({
   selector: 'app-root',
-  imports: [Door, DayModal, Snow],
+  imports: [Door, DayModal, Snow, Bow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
@@ -23,6 +25,7 @@ export class App {
   protected readonly advent = inject(AdventService);
   protected readonly selected = signal<AdventDay | null>(null);
   protected readonly tease = signal<string | null>(null);
+  private readonly updates = inject(AutoUpdateService);
   private teaseTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -30,6 +33,13 @@ export class App {
     effect(() => {
       document.body.style.overflow = this.selected() ? 'hidden' : '';
     });
+    // Si se publica una versión nueva, recarga sola (pero nunca con una tarjeta abierta).
+    this.updates.start(() => !this.selected());
+  }
+
+  protected closeModal(): void {
+    this.selected.set(null);
+    this.updates.flush();
   }
 
   protected readonly progress = computed(() => (this.advent.openedCount() / 24) * 100);

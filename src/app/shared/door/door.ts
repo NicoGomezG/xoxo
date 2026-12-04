@@ -63,7 +63,10 @@ import { AdventDay } from '../../core/models/advent-day.model';
       background: rgb(255 255 255 / 0.06);
     }
     .ready {
-      background: linear-gradient(145deg, var(--color-blush-400), var(--color-wine-700));
+      background:
+        radial-gradient(circle, rgb(255 255 255 / 0.32) 2.5px, transparent 3px) 0 0 / 16px 16px,
+        radial-gradient(circle, rgb(255 255 255 / 0.32) 2.5px, transparent 3px) 8px 8px / 16px 16px,
+        linear-gradient(145deg, var(--color-blush-400), var(--color-wine-700));
       border-color: rgb(245 214 138 / 0.6);
       color: white;
       box-shadow:
