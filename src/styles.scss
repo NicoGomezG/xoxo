@@ -1,0 +1,40 @@
+@use "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --color-wine-950: #1f0510;
+  --color-wine-900: #3b0a1a;
+  --color-wine-800: #5a1028;
+  --color-wine-700: #7a1836;
+  --color-blush-100: #fde8ee;
+  --color-blush-200: #fbd0dc;
+  --color-blush-300: #f7a8bd;
+  --color-blush-400: #f07a9a;
+  --color-gold-300: #f5d68a;
+  --color-gold-400: #e9bd5a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply font-sans text-blush-100 antialiased;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(122 24 54 / 0.55), transparent 60%),
+    radial-gradient(ellipse at 90% 100%, rgb(90 16 40 / 0.6), transparent 55%),
+    var(--color-wine-950);
+  background-attachment: fixed;
+}
+
+::selection {
+  @apply bg-blush-400 text-wine-950;
+}
