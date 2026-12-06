@@ -61,19 +61,19 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 7,
-    kind: 'recuerdo',
-    emoji: '📸',
-    title: 'Un recuerdo nuestro',
+    kind: 'vale',
+    emoji: '🦶',
+    title: 'Vale por otro masaje de pies',
     message:
-      '¿Te acuerdas de la primera vez que salimos? Yo me acuerdo de lo nervioso que estaba y de cómo, en cinco minutos, se me pasaron todos los nervios porque contigo todo se sintió fácil.',
+      'Válido por otro masaje de pies, después de un día hermoso contigo.\n\nEl detalle importante es que todos los días son hermosos contigo, preciosa mía.',
   },
   {
     day: 8,
     kind: 'vale',
-    emoji: '🍳',
-    title: 'Vale por un desayuno a la cama',
+    emoji: '🎄',
+    title: 'Vale por una tarde de decoración navideña',
     message:
-      'Canjeable por un desayuno completo a la cama: café (o té), tostaditas, fruta y todo lo que se te antoje. Tú solo despiertas, yo me encargo del resto.',
+      'Hoy es el día de la Virgen, por eso es que en estos días se arma el arbolito, y tú tienes tu casita linda, hermosa y a tu gusto.\n\nEste vale es para que hagamos decoración navideña juntos y tengamos una tarde de compras, nuevamente en un chino si tú quieres, para que tengas el depa tan lindo como te guste.',
   },
   {
     day: 9,
