@@ -89,15 +89,16 @@ export const ADVENT_DAYS: AdventDay[] = [
     emoji: '🕯️',
     title: 'Una cartita a mitad de semana',
     message:
-      'Solo pasaba a recordarte que eres increíble. Que lo que haces importa, que eres más fuerte de lo que crees y que estoy orgulloso de ti, todos los días.\n\nSi hoy fue un día pesado, este es tu abrazo virtual 🤗 (el real te lo doy en persona).',
+      'Quise buscar un método para escribirte una carta, una forma de darte cariño y de demostrarte lo que me haces sentir 💌. Pero me es imposible juntar todo lo que siento en un mensaje, o incluso en palabras.\n\nDesde que te vi por primera vez, siento que a tu lado me enamoro cada día más 🥰. Eres una mujer tan valiosa ✨, y admiro muchísimo todo lo que eres. A pesar de los momentos no tan buenos que hayas pasado, tienes una mentalidad muy fuerte 💪, y eso me inspira.\n\nLo único que quiero para ti es felicidad 🌷. Que todas esas penas pasen y se superen, y que yo pueda estar ahí, de tu mano, en cada paso 🤍.\n\nTe amo ❤️',
+    signature: 'Con todo mi corazón',
   },
   {
     day: 11,
     kind: 'vale',
-    emoji: '🍕',
-    title: 'Vale por "tú eliges la comida"',
+    emoji: '🗺️',
+    title: 'Vale por un panorama nuevo',
     message:
-      'Este vale te da poder absoluto: eliges dónde comemos o qué pedimos y yo no puedo opinar, reclamar ni decir "¿y si mejor…?".\n\nUso único, pero lo puedo renovar si me lo pides bonito.',
+      'Este vale es canjeable por un panorama nuevo, algo que no hayamos hecho juntos, para sumar más experiencias de amor y aventuras 💞.\n\nPuede ser subir un cerro ⛰️, ir a la playa 🏖️ o un viajecito ✈️.',
   },
   {
     day: 12,
