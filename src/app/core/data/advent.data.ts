@@ -81,7 +81,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     emoji: '🫶',
     title: 'Razón #3',
     message:
-      'Porque eres mi lugar seguro. Puedo llegar cansado, enojado o triste, y un abrazo tuyo lo cambia todo.',
+      'Porque en ti encontré cosas lindas: seguridad, calma, interés, decisión y muchas cosas más que me llenan el corazón. Contigo me siento en paz, tranquilo, y siento que tengo todo lo que necesito a mi lado.',
   },
   {
     day: 10,
