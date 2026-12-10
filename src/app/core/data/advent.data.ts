@@ -106,40 +106,41 @@ export const ADVENT_DAYS: AdventDay[] = [
     emoji: '🌙',
     title: 'Razón #4',
     message:
-      'Por cómo me miras cuando crees que no me doy cuenta. Me doy cuenta. Y me encanta.',
+      'Porque me haces creer en el amor, en que las cosas se pueden solucionar hablando, y porque día a día aprendo más a tu lado, tanto de ti como de mí mismo. Gracias en verdad por todo.',
   },
   {
     day: 13,
-    kind: 'plan',
-    emoji: '🎄',
-    title: 'Armemos algo navideño juntos',
+    kind: 'carta',
+    emoji: '🤍',
+    title: 'Aunque estemos lejos',
     message:
-      'Propuesta: decorar algo juntos (el árbol, galletas, una corona, lo que sea) con música de Navidad de fondo. No importa que quede perfecto, importa hacerlo juntos.',
+      'Estos días estaremos lejos, pero no quiero que lo sientas así.\n\nQuiero que todos los días de tu vida sepas y recuerdes que te amo, lo que siento y por qué lo siento. No basta solo con decirlo y demostrarlo: quiero que tengas la mejor versión de mí, y que tú seas la mejor versión de ti, para poder tener la mejor versión de nosotros juntos.',
   },
   {
     day: 14,
-    kind: 'cancion',
-    emoji: '💿',
-    title: 'Una canción para bailar en la cocina',
+    kind: 'carta',
+    emoji: '💝',
+    title: 'Un día especial',
     message:
-      'Esta va para bailarla mal, en pijama y riéndonos. Ponla cuando estemos juntos y sácame a bailar.',
-    link: { label: 'Darle play', url: 'https://open.spotify.com/' },
+      'Hoy es un día especial (como todos, en verdad).\n\nNo quiero que lo nuestro sea un querernos a ratos: quiero que sea un por siempre y pa\' siempre. Quiero que tengamos detalles y gestos que nos hagan sentir amados y queridos, y que veas lo especial que eres para mí.\n\nHoy prometo acordarme de los alfajores 😂. Aunque esto lo dejé escrito antes, porque no me traje el note… o probablemente sí. Solo el futuro pasado lo sabrá 😅.',
+    signature: 'Tkm',
   },
   {
     day: 15,
-    kind: 'razon',
+    kind: 'carta',
     emoji: '🌻',
-    title: 'Razón #5',
+    title: 'Otro día sin ti',
     message:
-      'Porque eres buena con todo el mundo. Tu forma de cuidar a los demás dice muchísimo de ti, y es una de las cosas que más admiro.',
+      'Es otro día sin ti, otro día triste y pensándote.\n\nSin embargo, hay cosas en mi mente que nunca olvido: verte por la mañana tan linda con carita de sueño, verte full arreglada cuando salimos a comer, o verte con las líneas en plena maquillada mientras soy tu chofer 😂.\n\nMe gustas en todas tus formas, todos los días y a todas horas.\n\nHoy llego a las 11 pm, creo, así que tengo tiempo para escribirte el día 16 llegando a casa.',
+    signature: 'Te mando un beso',
   },
   {
     day: 16,
     kind: 'vale',
-    emoji: '🤫',
-    title: 'Vale por "ganas la discusión"',
+    emoji: '🦶',
+    title: 'Otro mes juntos (+ 2 vales por masajes en las patitas)',
     message:
-      'Usa este vale en cualquier discusión menor y automáticamente tienes la razón. Sin apelación.\n\n(Letra chica: no aplica para decidir qué ver en Netflix 😜… bueno, sí aplica.)',
+      'Hoy cumplimos otro mes de conocernos. De días de amor, de pena o de muchos sentimientos a la vez, pero días contigo, que es lo más importante para mí.\n\nEspero que ambos podamos tener la mente para sacar adelante todo lo que nos propongamos, sobre todo porque sé que juntos podemos lograr cosas aún mejores.\n\nTe quiero, te amo, te extraño.\n\nEste mensaje incluye 2 vales por masajes en las patitas 🦶🦶.',
   },
   {
     day: 17,
@@ -153,7 +154,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     day: 18,
     kind: 'razon',
     emoji: '💫',
-    title: 'Razón #6',
+    title: 'Razón #5',
     message: 'Porque contigo el futuro me da ilusión en vez de miedo.',
   },
   {
@@ -184,7 +185,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     day: 22,
     kind: 'razon',
     emoji: '❤️‍🔥',
-    title: 'Razón #7',
+    title: 'Razón #6',
     message:
       'Porque te elijo. Hoy, mañana y todos los días. No por costumbre, sino porque cada día descubro algo nuevo de ti que me vuelve a enamorar.',
   },
