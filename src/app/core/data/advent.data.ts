@@ -142,14 +142,15 @@ export const ADVENT_DAYS: AdventDay[] = [
     message:
       'Hoy cumplimos otro mes de conocernos. De días de amor, de pena o de muchos sentimientos a la vez, pero días contigo, que es lo más importante para mí.\n\nEspero que ambos podamos tener la mente para sacar adelante todo lo que nos propongamos, sobre todo porque sé que juntos podemos lograr cosas aún mejores.\n\nTe quiero, te amo, te extraño.\n\nEste mensaje incluye 2 vales por masajes en las patitas 🦶🦶.',
   },
-  // ——— PENDIENTES: días 17 al 24 por escribir ———
   {
     day: 17,
     kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    emoji: '💗',
+    title: 'Con amor',
+    message:
+      'Quiero que hagamos todo con amor, desde el amor, para poder hacer todo de mejor manera: tener una vida juntos, ser algo juntos, hacer vida juntos y estar siempre el uno pa el otro.\n\nQuiero que seamos compañeros, que seamos apañe, ser quien siempre esté en tu mente para contarle lo bueno y lo malo.\n\nEspero poder darte siempre lo mejor de mi vida, porque eres y mereces todo lo bueno de este mundo.\n\nGracias por el día de hoy y por el de mañana. Espero que podamos hacer futuro y vida juntos.',
   },
+  // ——— PENDIENTES: días 18 al 24 por escribir ———
   {
     day: 18,
     kind: 'carta',
