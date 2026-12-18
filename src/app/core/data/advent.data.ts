@@ -150,21 +150,23 @@ export const ADVENT_DAYS: AdventDay[] = [
     message:
       'Quiero que hagamos todo con amor, desde el amor, para poder hacer todo de mejor manera: tener una vida juntos, ser algo juntos, hacer vida juntos y estar siempre el uno pa el otro.\n\nQuiero que seamos compañeros, que seamos apañe, ser quien siempre esté en tu mente para contarle lo bueno y lo malo.\n\nEspero poder darte siempre lo mejor de mi vida, porque eres y mereces todo lo bueno de este mundo.\n\nGracias por el día de hoy y por el de mañana. Espero que podamos hacer futuro y vida juntos.',
   },
-  // ——— PENDIENTES: días 18 al 24 por escribir ———
   {
     day: 18,
     kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    emoji: '💞',
+    title: 'Ojalá que sí',
+    message:
+      'Amor:\n\nTengo muchas preguntas en mi mente. Muchos días sin verte, muchas horas que son sin ti, pero al final no sabes cuánto me llenan el corazón las horas que son contigo.\n\nMe impacienta y me llena de ansiedad saber cómo serán los días contigo, netamente porque me gustaría que mi vida fuese contigo. No sé qué me depare el destino, pero ojalá sea junto a ti.\n\nEspero que tu mente esté siempre clara, y que dentro de esa claridad esté yo, para darte aún más seguridad y cariño.\n\nOjalá que sí.',
   },
   {
     day: 19,
     kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    emoji: '🎂',
+    title: 'Mi mejor regalo',
+    message:
+      'Hoy es mi cumple, pero el mejor regalo que me ha dado la vida es tu cariño, tu amor. Los días a tu lado pa mí no tienen comparación.\n\nSé que tenemos diferencias y momentos en los que dudamos de lo que somos, pero soy fiel creyente de que, si ponemos de ambas partes, podemos lograr lo que sea, siempre y cuando lo hagamos juntos.\n\nEspero quererte, amarte y tenerte toda la vida. Te cuidaría y te daría lo que mereces aunque no estuvieses junto a mí, porque una mujer como tú se merece el mundo entero.\n\nEste no incluye vales porque es mi cumple, y me merezco mínimo 1 millón de besitos tuyos.',
   },
+  // ——— PENDIENTES: días 20 al 24 por escribir ———
   {
     day: 20,
     kind: 'carta',
