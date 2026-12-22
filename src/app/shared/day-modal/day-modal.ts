@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { AdventDay, KIND_LABEL } from '../../core/models/advent-day.model';
+import { SECRET_PHRASE } from '../../core/data/advent.data';
 import { Bow } from '../bow/bow';
 
 interface Burst {
@@ -54,7 +55,7 @@ interface Burst {
         <div class="px-6 pt-8 pb-7 sm:px-9">
           <p class="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-wine-700/70 uppercase">
             <span>{{ day().day }} de diciembre</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" [class.secreto]="secret()?.space">·</span>
             <span>{{ kindLabel() }}</span>
           </p>
 
@@ -78,14 +79,22 @@ interface Burst {
           }
 
           <p class="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-wine-900/85">
-            {{ day().message }}
+            @if (secret(); as s) {
+              @if (s.space) {
+                {{ day().message }}
+              } @else {
+                {{ s.before }}<span class="secreto">{{ s.char }}</span>{{ s.after }}
+              }
+            } @else {
+              {{ day().message }}
+            }
           </p>
 
           @if (day().kind === 'vale') {
             <div
               class="mt-6 flex items-center justify-between rounded-xl border-2 border-dashed border-wine-700/30 px-4 py-3 text-sm text-wine-800"
             >
-              <span class="font-semibold">Titular: Deby 💕</span>
+              <span class="font-semibold">Para Deby, con amor 💕</span>
               <span class="font-mono text-xs opacity-70">N.º {{ couponCode() }}</span>
             </div>
           }
@@ -110,6 +119,10 @@ interface Burst {
     </div>
   `,
   styles: `
+    /* Letra escondida del mensaje secreto: un tono apenas distinto al del texto. */
+    .secreto {
+      color: #c23b66;
+    }
     .backdrop {
       animation: fade 0.25s ease-out;
     }
@@ -170,6 +183,30 @@ export class DayModal {
   readonly close = output<void>();
 
   readonly kindLabel = computed(() => KIND_LABEL[this.day().kind]);
+  /**
+   * Cada día esconde un carácter de SECRET_PHRASE: se tiñe la aparición de esa letra
+   * más cercana al centro del mensaje. Si toca un espacio, se tiñe el "·" del encabezado.
+   */
+  readonly secret = computed(() => {
+    const { day, message } = this.day();
+    const char = SECRET_PHRASE[day - 1];
+    if (!char) return null;
+    if (char === ' ') return { space: true, before: '', char: '', after: '' };
+    const hits: number[] = [];
+    for (let i = 0; i < message.length; i++) {
+      if (message[i].toLowerCase() === char) hits.push(i);
+    }
+    if (!hits.length) return null;
+    const mid = message.length / 2;
+    const at = hits.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+    return {
+      space: false,
+      before: message.slice(0, at),
+      char: message[at],
+      after: message.slice(at + 1),
+    };
+  });
+
   readonly couponCode = computed(() => `XO-${String(this.day().day).padStart(2, '0')}-1224`);
 
   readonly burst: Burst[] = Array.from({ length: 22 }, (_, i) => {

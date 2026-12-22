@@ -1,5 +1,8 @@
 import { AdventDay } from '../models/advent-day.model';
 
+/** Mensaje escondido: un carácter por día (día N → carácter N). Exactamente 24. */
+export const SECRET_PHRASE = 'quieres pololear conmigo';
+
 /**
  * Contenido del calendario. Edita libremente: cada día se desbloquea
  * a las 00:00 (hora de Chile) del día correspondiente de diciembre.
@@ -166,27 +169,31 @@ export const ADVENT_DAYS: AdventDay[] = [
     message:
       'Hoy es mi cumple, pero el mejor regalo que me ha dado la vida es tu cariño, tu amor. Los días a tu lado pa mí no tienen comparación.\n\nSé que tenemos diferencias y momentos en los que dudamos de lo que somos, pero soy fiel creyente de que, si ponemos de ambas partes, podemos lograr lo que sea, siempre y cuando lo hagamos juntos.\n\nEspero quererte, amarte y tenerte toda la vida. Te cuidaría y te daría lo que mereces aunque no estuvieses junto a mí, porque una mujer como tú se merece el mundo entero.\n\nEste no incluye vales porque es mi cumple, y me merezco mínimo 1 millón de besitos tuyos.',
   },
-  // ——— PENDIENTES: días 20 al 24 por escribir ———
   {
     day: 20,
-    kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    kind: 'recuerdo',
+    emoji: '🌅',
+    title: 'Despertar contigo',
+    image: 'fotos/dia-20.jpg',
+    message:
+      'Un día después de mi cumple, y todavía con el corazón lleno.\n\nEl mejor regalo que podría haber recibido fue tenerte en mis 30, y poder despertar contigo. Abrir los ojos y ver a la hermosa mujer que tengo a mi lado.\n\nY poder presentarle mi mundo a quien quiero que sea mi mundo.\n\nTuvimos un día increíble, de esos que no quería que llegaran a su fin. Esta foto es el reflejo de lo feliz que me haces a tu lado.',
   },
   {
     day: 21,
-    kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    kind: 'vale',
+    emoji: '🥹',
+    title: 'Te extraño (+ vale por las próximas 2 de Avatar con masaje de pies)',
+    message:
+      'Te extraño. Te extraño y te pienso, y me hace muy feliz saber que estás para mí.\n\nSaber que eres tú la mujer que tengo al lado. Saber que puedo ser yo mismo, tranquilamente, y que puedo darte todo el amor que tengo para dar.\n\nEste día incluye un vale para ver las próximas 2 películas de Avatar juntos… con masaje en los pies 💙🦶.',
   },
+  // ——— PENDIENTES: días 22 al 24 por escribir ———
   {
     day: 22,
-    kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    kind: 'vale',
+    emoji: '⛰️',
+    title: 'Un día muy especial (+ vale por subir un cerrito juntos)',
+    message:
+      'Este día es muy especial, como todos los días contigo.\n\nQuiero que cada día que compartas a mi lado tengas lo mejor, que seas muy feliz y que tu sonrisa siempre esté pa iluminarme los días.\n\nEste día incluye un vale para que subamos un cerrito juntos 🥾, y sigamos sumando momentos y experiencias juntos.',
   },
   {
     day: 23,
