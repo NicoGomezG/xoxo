@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { AdventDay, KIND_LABEL } from '../../core/models/advent-day.model';
-import { SECRET_PHRASE } from '../../core/data/advent.data';
+import { findSecret } from '../../core/data/secret';
 import { Bow } from '../bow/bow';
 
 interface Burst {
@@ -183,29 +183,8 @@ export class DayModal {
   readonly close = output<void>();
 
   readonly kindLabel = computed(() => KIND_LABEL[this.day().kind]);
-  /**
-   * Cada día esconde un carácter de SECRET_PHRASE: se tiñe la aparición de esa letra
-   * más cercana al centro del mensaje. Si toca un espacio, se tiñe el "·" del encabezado.
-   */
-  readonly secret = computed(() => {
-    const { day, message } = this.day();
-    const char = SECRET_PHRASE[day - 1];
-    if (!char) return null;
-    if (char === ' ') return { space: true, before: '', char: '', after: '' };
-    const hits: number[] = [];
-    for (let i = 0; i < message.length; i++) {
-      if (message[i].toLowerCase() === char) hits.push(i);
-    }
-    if (!hits.length) return null;
-    const mid = message.length / 2;
-    const at = hits.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
-    return {
-      space: false,
-      before: message.slice(0, at),
-      char: message[at],
-      after: message.slice(at + 1),
-    };
-  });
+  /** Letra del mensaje secreto que le toca a este día. */
+  readonly secret = computed(() => findSecret(this.day()));
 
   readonly couponCode = computed(() => `XO-${String(this.day().day).padStart(2, '0')}-1224`);
 

@@ -56,7 +56,14 @@ export class AdventService {
     return Math.min(n.day, 24);
   });
 
-  readonly openedCount = computed(() => this.opened().size);
+  /** La puertita 25 es secreta: no existe para la página hasta el 25 de diciembre. */
+  readonly finaleUnlocked = computed(() => {
+    if (this.preview) return true;
+    const n = this.now();
+    return n.year > ADVENT_YEAR || (n.year === ADVENT_YEAR && n.month === 12 && n.day >= 25);
+  });
+
+  readonly openedCount = computed(() => [...this.opened()].filter((d) => d <= 24).length);
   readonly finished = computed(() => this.unlockedUpTo() >= 24);
 
   /** Segundos hasta que se abra la siguiente puerta (null si ya están todas). */

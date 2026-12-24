@@ -61,6 +61,20 @@
     }
   </section>
 
+  @if (advent.finaleUnlocked()) {
+    <button
+      type="button"
+      (click)="openRecap()"
+      class="mt-6 flex w-full cursor-pointer items-center justify-center gap-4 rounded-2xl border border-gold-300/60 bg-gradient-to-r from-wine-700 via-blush-400 to-wine-700 px-5 py-6 text-white shadow-2xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+    >
+      <span class="font-display text-5xl font-semibold">25</span>
+      <span class="text-left">
+        <span class="block font-display text-xl font-semibold">Una última puertita</span>
+        <span class="block text-sm">Esta no te la esperabas 💌 ábreme</span>
+      </span>
+    </button>
+  }
+
   <footer class="mt-14 text-center font-hand text-2xl text-blush-200/60">
     hecho con mucho cariño, para ti ❤
   </footer>
@@ -81,4 +95,10 @@
 
 @if (selected(); as day) {
   <app-day-modal [day]="day" (close)="closeModal()" />
+}
+
+@if (recapOpen()) {
+  @defer (on immediate) {
+    <app-recap (close)="closeRecap()" />
+  }
 }

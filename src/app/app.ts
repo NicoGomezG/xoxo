@@ -5,6 +5,7 @@ import { Door } from './shared/door/door';
 import { DayModal } from './shared/day-modal/day-modal';
 import { Snow } from './shared/snow/snow';
 import { Bow } from './shared/bow/bow';
+import { Recap } from './shared/recap/recap';
 import { AutoUpdateService } from './core/services/auto-update.service';
 
 const LOCKED_TEASES = [
@@ -17,13 +18,14 @@ const LOCKED_TEASES = [
 
 @Component({
   selector: 'app-root',
-  imports: [Door, DayModal, Snow, Bow],
+  imports: [Door, DayModal, Snow, Bow, Recap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
 export class App {
   protected readonly advent = inject(AdventService);
   protected readonly selected = signal<AdventDay | null>(null);
+  protected readonly recapOpen = signal(false);
   protected readonly tease = signal<string | null>(null);
   private readonly updates = inject(AutoUpdateService);
   private teaseTimer?: ReturnType<typeof setTimeout>;
@@ -31,14 +33,24 @@ export class App {
   constructor() {
     // Evita que el fondo se desplace mientras una tarjeta está abierta (clave en el teléfono).
     effect(() => {
-      document.body.style.overflow = this.selected() ? 'hidden' : '';
+      document.body.style.overflow = this.selected() || this.recapOpen() ? 'hidden' : '';
     });
     // Si se publica una versión nueva, recarga sola (pero nunca con una tarjeta abierta).
-    this.updates.start(() => !this.selected());
+    this.updates.start(() => !this.selected() && !this.recapOpen());
   }
 
   protected closeModal(): void {
     this.selected.set(null);
+    this.updates.flush();
+  }
+
+  protected openRecap(): void {
+    this.advent.markOpened(25);
+    this.recapOpen.set(true);
+  }
+
+  protected closeRecap(): void {
+    this.recapOpen.set(false);
     this.updates.flush();
   }
 

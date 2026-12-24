@@ -11,6 +11,7 @@ npm run build      # dist/xoxo/browser
 ## Cómo funciona
 
 - 24 puertitas (1–24 de diciembre). Cada una se desbloquea a las 00:00 **hora de Chile** (`America/Santiago`).
+- El 25 aparece una puertita secreta con el recap de las letras escondidas (`shared/recap`). Antes de esa fecha no se muestra.
 - Las puertitas abiertas se recuerdan en el navegador (`localStorage`).
 - Vista previa con todo desbloqueado: `?preview=nico`.
 

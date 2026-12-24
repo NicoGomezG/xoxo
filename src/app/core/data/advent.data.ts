@@ -186,7 +186,6 @@ export const ADVENT_DAYS: AdventDay[] = [
     message:
       'Te extraño. Te extraño y te pienso, y me hace muy feliz saber que estás para mí.\n\nSaber que eres tú la mujer que tengo al lado. Saber que puedo ser yo mismo, tranquilamente, y que puedo darte todo el amor que tengo para dar.\n\nEste día incluye un vale para ver las próximas 2 películas de Avatar juntos… con masaje en los pies 💙🦶.',
   },
-  // ——— PENDIENTES: días 22 al 24 por escribir ———
   {
     day: 22,
     kind: 'vale',
@@ -198,15 +197,17 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 23,
     kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    emoji: '🏡',
+    title: 'Un hogar contigo',
+    message:
+      'Hoy tuvimos una cita: increíble como todas, inolvidable como siempre.\n\nMe impresiona la manera que tienes de hacerme feliz, de llenar mi corazón con tan solo ser tú, y cómo me acoges en tu vida y en tu corazón. Hay cosas que no puedo explicar hoy, y que probablemente nunca pueda, pero sí sé que me haces enormemente feliz.\n\nDesde que me levanto hasta que me acuesto pienso en ti. Quiero siempre darte lo mejor, y que seamos lo mejor juntos.\n\nEste día previo a Navidad me hace sentir en un hogar contigo, que es justo lo que me encantaría construir, y seguir adelante cada vez con más ganas.\n\nNo sé si mañana logre tener tu regalo 🎁, pero ten por seguro que sí tendrás detalles de parte de mí: no solo en tu cumple, no solo en Navidad, sino toda la vida.',
   },
   {
     day: 24,
-    kind: 'carta',
-    emoji: '',
-    title: '',
-    message: '',
+    kind: 'vale',
+    emoji: '🎄',
+    title: 'Nochebuena (+ vale por una vida juntos)',
+    message:
+      'Nochebuena. La última que pasamos separados, la última que te extrañaré, porque quiero comenzar a construir la vida contigo.\n\nEspero que tengamos más momentos, y poder lograr en tu corazón y en tu mente lo que tú logras en mí.\n\nEste es el último vale de este año: vale por una vida juntos.\n\nTú decides si quieres canjearlo, porque si de mí depende, lo canjeo altoque: sin dudarlo, sin titubear, sin pensar en nada más.\n\nGracias por estos meses que llevas en mi vida, por estar cada día intentando ser mejor y remando en este lindo bote juntos 🚣.\n\nTe amo. Feliz Navidad, amor mío.',
   },
 ];
