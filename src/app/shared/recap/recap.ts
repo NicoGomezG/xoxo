@@ -21,6 +21,13 @@ const INTRO = [
   'Mira bien 👀',
 ];
 const INTRO_MS = 3000;
+/** Foto que acompaña a la pregunta final. */
+const PHOTO = {
+  src: 'fotos/dia-25.jpg',
+  alt: 'Nuestras manos formando un corazón sobre una tarta de merengue',
+  message:
+    'Esta foto demuestra que juntos podemos hacer cosas excelentes. Somos un dúo increíble 💕',
+};
 /** Letras de contexto a cada lado de la letra escondida. */
 const CONTEXT = 62;
 
@@ -147,6 +154,10 @@ const WORDS = SECRET_PHRASE.split(' ').reduce<{ char: string; day: number }[][]>
                 </div>
               }
             </div>
+            <figure class="photo">
+              <img [src]="photo.src" [alt]="photo.alt" />
+              <figcaption class="font-display">{{ photo.message }}</figcaption>
+            </figure>
             <button type="button" class="again" (click)="play()">↺ Ver de nuevo</button>
           </div>
         }
@@ -267,7 +278,7 @@ const WORDS = SECRET_PHRASE.split(' ').reduce<{ char: string; day: number }[][]>
       gap: calc(var(--s) * 0.22);
     }
     .phrase.big {
-      --s: min(9.4vw, 66px);
+      --s: min(9.4vw, 5.4dvh, 66px);
       gap: calc(var(--s) * 0.35);
     }
     .word {
@@ -309,7 +320,39 @@ const WORDS = SECRET_PHRASE.split(' ').reduce<{ char: string; day: number }[][]>
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 20px;
+      width: 100%;
+      max-height: 100%;
+      padding: 8px 0;
+      overflow: hidden auto;
+    }
+    .finale > * {
+      flex-shrink: 0;
+    }
+    /* Entra cuando ya aterrizaron todas las letras de la pregunta. */
+    .photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: rise 0.9s 3.2s ease-out backwards;
+    }
+    .photo img {
+      width: min(68vw, 28dvh, 340px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: 50% 55%;
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
+      transform: rotate(-1.5deg);
+    }
+    .photo figcaption {
+      max-width: 32ch;
+      text-align: center;
+      text-wrap: balance;
+      font-size: clamp(17px, 4.6vw, 21px);
+      line-height: 1.4;
     }
     .again {
       min-height: 44px;
@@ -368,6 +411,7 @@ const WORDS = SECRET_PHRASE.split(' ').reduce<{ char: string; day: number }[][]>
     }
     @media (prefers-reduced-motion: reduce) {
       .slide,
+      .photo,
       .slot.on {
         animation: none;
       }
@@ -384,6 +428,7 @@ export class Recap {
   readonly close = output<void>();
 
   protected readonly words = WORDS;
+  protected readonly photo = PHOTO;
   protected readonly phase = signal<Phase>('intro');
   protected readonly introLine = signal(INTRO[0]);
   protected readonly index = signal(0);
@@ -408,7 +453,11 @@ export class Recap {
   private run = 0;
 
   constructor() {
-    afterNextRender(() => this.play());
+    afterNextRender(() => {
+      // Se descarga durante el recap para que esté lista al final.
+      new Image().src = PHOTO.src;
+      this.play();
+    });
     inject(DestroyRef).onDestroy(() => this.run++);
   }
 
